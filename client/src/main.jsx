@@ -1,5 +1,3 @@
-// Punctul de pornire al aplicației React.
-// Aici creăm clientul Apollo, care trimite query-urile GraphQL la server.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";

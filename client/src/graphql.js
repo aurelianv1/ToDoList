@@ -1,5 +1,3 @@
-// Operațiile GraphQL pe care le trimite interfața.
-// Observă că cerem doar câmpurile de care avem nevoie.
 import { gql } from "@apollo/client";
 
 export const GET_TODOS = gql`

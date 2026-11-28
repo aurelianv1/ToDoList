@@ -1,19 +1,14 @@
-# Dependențe
 node_modules/
 
-# Build
 dist/
 
-# Variabile de mediu (conțin date secrete, ex. connection string-ul MongoDB)
 .env
 .env.*
 !.env.example
 
-# Loguri
 *.log
 npm-debug.log*
 
-# Editor / sistem
 .vscode/*
 !.vscode/extensions.json
 .idea/

@@ -1,11 +1,7 @@
-// Resolverii: funcțiile care execută efectiv fiecare query/mutation din schemă.
-// Aici GraphQL se întâlnește cu MongoDB (prin Mongoose).
 import { Todo } from "./models/Todo.js";
 
 export const resolvers = {
   Query: {
-    // Toate sarcinile, cele mai noi primele
-    // .exec() întoarce un Promise adevărat (Mongoose nu permite executarea de două ori a aceluiași query)
     todos: () => Todo.find().sort({ createdAt: -1 }).exec(),
   },
 
@@ -25,7 +21,6 @@ export const resolvers = {
     },
   },
 
-  // Mongoose ține data ca obiect Date; o trimitem ca text ISO.
   Todo: {
     createdAt: (todo) => todo.createdAt.toISOString(),
   },

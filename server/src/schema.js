@@ -1,5 +1,3 @@
-// Schema GraphQL: "contractul" dintre client (React) și server.
-// Spune ce tipuri de date există și ce operații poate cere clientul.
 export const typeDefs = `#graphql
   type Todo {
     id: ID!

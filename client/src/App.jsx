@@ -2,16 +2,14 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@apollo/client/react";
 import { GET_TODOS, ADD_TODO, TOGGLE_TODO, DELETE_TODO } from "./graphql.js";
 
-// După fiecare modificare, cerem din nou lista de la server.
 const refetch = { refetchQueries: [GET_TODOS] };
 
-// Formularul de adăugare: o componentă cu propriul state (textul scris).
 function TodoForm() {
   const [text, setText] = useState("");
   const [addTodo, { loading }] = useMutation(ADD_TODO, refetch);
 
   async function handleSubmit(e) {
-    e.preventDefault(); // oprește reîncărcarea paginii
+    e.preventDefault();
     if (!text.trim()) return;
     await addTodo({ variables: { text } });
     setText("");
@@ -29,7 +27,6 @@ function TodoForm() {
   );
 }
 
-// Un singur rând din listă. Primește sarcina prin props.
 function TodoItem({ todo }) {
   const [toggleTodo] = useMutation(TOGGLE_TODO);
   const [deleteTodo] = useMutation(DELETE_TODO, refetch);
@@ -55,7 +52,6 @@ function TodoItem({ todo }) {
   );
 }
 
-// Componenta principală: încarcă lista și o afișează.
 export default function App() {
   const { data, loading, error } = useQuery(GET_TODOS);
 
